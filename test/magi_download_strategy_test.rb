@@ -81,6 +81,10 @@ module MagiDownloadTest
     redirect["Location"] = SIGNED_URL
     check(download(redirect) == [SIGNED_URL], "Expected one signed download")
 
+    temporary_redirect = Net::HTTPTemporaryRedirect.new("1.1", "307", "Temporary Redirect")
+    temporary_redirect["Location"] = SIGNED_URL
+    check(download(temporary_redirect) == [SIGNED_URL], "Expected the 307 to download the signed URL")
+
     direct = Net::HTTPOK.new("1.1", "200", "OK")
     direct.define_singleton_method(:read_body) { |file| file << ARCHIVE }
     check(download(direct).empty?, "Expected direct API download to finish without curl")

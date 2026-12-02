@@ -40,7 +40,7 @@ class MagiDownloadStrategy < CurlDownloadStrategy
         if temporary_path.size != @release_asset.fetch("size")
           raise CurlDownloadStrategyError, "#{url}\nGitHub returned an incomplete release asset"
         end
-      when Net::HTTPFound
+      when Net::HTTPRedirection
         asset_redirect_url(response["Location"]) ||
           raise(CurlDownloadStrategyError, "#{url}\nGitHub returned an invalid HTTPS redirect for the release asset")
       else
